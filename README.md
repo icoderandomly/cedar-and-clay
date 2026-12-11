@@ -2,6 +2,8 @@
 
 **Submitted by:** Harsh Singh  
 **Roll Number:** 2501730400  
+**Live Deployment:** https://cedar-and-clay.vercel.app  
+**GitHub Repository:** https://github.com/icoderandomly/cedar-and-clay
 
 A full-stack MERN e-commerce web application built for **Cedar & Clay**, an independent homeware and ceramic goods store. Customers can browse collections, filter and search the catalogue, inspect product variants and reviews, manage persistent shopping bags and wishlists, check out with saved delivery addresses and a clearly labelled test-payment simulation, and track order status updates. Store administrators manage inventory, categories, stock levels, and order updates through a role-protected Admin Studio.
 
@@ -155,22 +157,14 @@ Create `server/.env` (from `server/.env.example`) and optionally `client/.env` (
 - `GET /api/admin/users` — Registered user directory (Admin)
 - `POST /api/upload` — Upload product image (Admin)
 
-## Deployment & GitHub Upload Guide
+## Deployment & GitHub Setup
 
-1. **Database**: Create a free MongoDB Atlas cluster and copy the connection string.
-2. **Backend (Render / Railway)**: Deploy the `server/` directory with root directory `server`, build command `npm install`, start command `npm start`, and set `MONGO_URI`, `JWT_SECRET`, `CLIENT_URL`, and `NODE_ENV=production`.
-3. **Frontend (Vercel / Netlify)**: Deploy the `client/` directory with build command `npm run build`, output directory `dist`, and environment variable `VITE_API_URL=https://your-backend-url/api`. (`client/vercel.json` and `client/public/_redirects` handle client-side routing rewrites automatically.)
-4. **GitHub Repository Setup**:
-   ```bash
-   git init
-   git config user.name "Harsh Singh"
-   git config user.email "<your-github-email>"
-   git add .
-   git commit -m "Complete Cedar & Clay full-stack capstone project (Harsh Singh - 2501730400)"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/cedar-and-clay.git
-   git push -u origin main
-   ```
+1. **Live Production Deployment (Vercel + MongoDB Atlas)**:
+   - Hosted at **https://cedar-and-clay.vercel.app** using root [vercel.json](./vercel.json) (Vercel Services) so the React Vite frontend (`client/`) and Express.js REST API (`server/`) deploy together under one domain with `/api/*` routed to Express and `/*` served by the React SPA.
+   - Connected to a managed **MongoDB Atlas** cluster (`MONGODB_URI`) with encrypted `JWT_SECRET`, `JWT_EXPIRES_IN`, `CLIENT_URL`, and `NODE_ENV=production` environment variables.
+2. **Alternative Split Deployment (Render + Vercel / Netlify)**:
+   - **Backend**: Deploy `server/` on Render/Railway (`npm install` / `npm start`) with `MONGO_URI`, `JWT_SECRET`, `CLIENT_URL`, and `NODE_ENV=production`.
+   - **Frontend**: Deploy `client/` on Vercel/Netlify (`npm run build`, output `dist/`, `VITE_API_URL=https://your-backend-url/api`). `client/public/_redirects` handles SPA rewrites on Netlify.
 
 ## Attribution
 

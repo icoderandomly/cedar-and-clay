@@ -1,11 +1,15 @@
 node_modules/
 .env
+.env.local
+.env*.local
 .vercel
 server/.env
 client/.env
 client/dist/
 server/uploads/*
 !server/uploads/.gitkeep
+!server/.env.example
+!client/.env.example
 .DS_Store
 Thumbs.db
 *.log
