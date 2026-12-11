@@ -1,5 +1,6 @@
 node_modules/
 .env
+.vercel
 server/.env
 client/.env
 client/dist/
